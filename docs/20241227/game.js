@@ -12,10 +12,11 @@ const asyncWindow = new Promise(function (resolve, reject) {
 });
 
 const asyncUI = import("./ui.mjs");
+const asyncOauth = import("./oauth2.mjs");
 
 (async function () {
   try {
-    const modules = await Promise.all( [ asyncWindow, asyncUI ] );
+    const modules = await Promise.all( [ asyncWindow, asyncUI, asyncOauth ] );
     start(modules);
   } catch (e) {
     console.error(e);
@@ -60,7 +61,7 @@ function createRequestPOST(endpoint, body) {
   });
 }
 
-function start( [ evtWindow, UI] ) {
+function start( [ evtWindow, UI, Oauth] ) {
   try {
     // Get initialization info
     const urlSelf = new URL(self.location);
