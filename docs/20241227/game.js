@@ -179,7 +179,7 @@ function start( [ evtWindow, UI, Oauth] ) {
             console.error(e);
           }
         })();
-      });
+      }
     }
   } catch (e) {
     console.error(e);
