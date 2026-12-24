@@ -134,10 +134,10 @@ export async function fetchRequestWithToken(url, options) {
   return response;
 }
 async function performRefreshToken() {
-  const thisResponseType = self.sessionStorage.getItem(redirectUri + "_responseType");
-  const thisAuthorizationUri = self.sessionStorage.getItem(redirectUri + "_authorizationUri");
-  const thisTokenUri = self.sessionStorage.getItem(redirectUri + "_tokenUri");
-  const thisClientId = self.sessionStorage.getItem(redirectUri + "_clientId");
+  const thisResponseType = self.sessionStorage.getItem(thisRedirectUri + "_responseType");
+  const thisAuthorizationUri = self.sessionStorage.getItem(thisRedirectUri + "_authorizationUri");
+  const thisTokenUri = self.sessionStorage.getItem(thisRedirectUri + "_tokenUri");
+  const thisClientId = self.sessionStorage.getItem(thisRedirectUri + "_clientId");
   self.sessionStorage.removeItem(thisRedirectUri + "_accessToken");
   const refreshToken = self.sessionStorage.getItem(thisRedirectUri + "_refreshToken");
   const refreshParameters = new URLSearchParams();
