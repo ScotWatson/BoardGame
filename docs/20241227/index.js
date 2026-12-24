@@ -442,7 +442,7 @@ function start( [ evtWindow, UI, Oauth ] ) {
           ["gameId", strGameId],
           ["token", token],
         ]);
-        const urlGameWindow = new URL("./game.html?" + paramsGameWindow);
+        const urlGameWindow = new URL("./game.html?" + paramsGameWindow, urlBase.href);
         window.open(urlGameWindow.href);
       });
       btnPlayerListRefresh.addEventListener("click", function (evt) {
