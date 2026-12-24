@@ -38,7 +38,7 @@ async function login( [ evtWindow, UI, Oauth ] ) {
     if ((authorizationUri === null) && (tokenUri === null) && (clientId === null) && (baseUri === null)) {
       throw new Error("Missing Required Information to begin login.");
     }
-    Oauth.setup(responseType, redirectUri, new URL(authorizationUri), new URL(tokenUri), clientId);
+    Oauth.setup(responseType, new URL(authorizationUri), redirectUri, new URL(tokenUri), clientId);
     self.sessionStorage.setItem(redirectUri + "_baseUri", baseUri);
   }
   await Oauth.login(new URL(redirectUri));
