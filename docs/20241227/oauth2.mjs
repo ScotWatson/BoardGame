@@ -116,12 +116,8 @@ export async function fetchRequestWithToken(url, options) {
     await performRefreshToken();
   }
   let access_token = self.sessionStorage.getItem(thisRedirectUri + "_accessToken");
-  if (options.headers) {
-    options.headers.append("Authorization", "Bearer " + access_token);
-  } else {
-    options.headers = new Headers();
-    options.headers.append("Authorization", "Bearer " + access_token);
-  }
+  options.headers = new Headers(options.headers);
+  options.headers.append("Authorization", "Bearer " + access_token);
   let request = new Request(url, options);
   let response = await fetch(request);
   if (response.status === 401) {
