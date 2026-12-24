@@ -4,7 +4,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 */
 
 const initPageTime = performance.now();
-
+const selfUrl = new URL(self.location);
 const redirectUri = new URL("./", selfUrl);
 
 const asyncWindow = new Promise(function (resolve, reject) {
