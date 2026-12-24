@@ -38,7 +38,7 @@ async function login( [ evtWindow, UI, Oauth ] ) {
     if ((authorizationUri === null) && (tokenUri === null) && (clientId === null) && (baseUri === null)) {
       throw new Error("Missing Required Information to begin login.");
     }
-    Oauth.setup(responseType, new URL(authorizationUri), new URL(tokenUri), clientId);
+    Oauth.setup(responseType, redirectUri, new URL(authorizationUri), new URL(tokenUri), clientId);
     self.sessionStorage.setItem(redirectUri + "_baseUri", baseUri);
   }
   await Oauth.login(new URL(redirectUri));
@@ -113,7 +113,7 @@ function start( [ evtWindow, UI, Oauth ] ) {
     let hrefBase = self.sessionStorage.getItem(redirectUri + "_baseUri");
     let urlBase = null;
     let objGeneralInfo;
-    let token = "";
+    let token = self.sessionStorage.getItem(redirectUri + "_accessToken");
     let username = "";
     // Create navigation control
     const myNav = new UI.AppNavigation();
