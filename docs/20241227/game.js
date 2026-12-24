@@ -91,7 +91,7 @@ function start( [ evtWindow, UI, Oauth] ) {
     myNav.element.style.width = "100%";
     myNav.element.style.height = "100%";
     (async function () {
-      const responseGameInfo = fetchRequestGET(urlEndpointGameInfo.href);
+      const responseGameInfo = await fetchRequestGET(urlEndpointGameInfo.href);
       const objGameInfo = await responseGameInfo.json();
       createMenu(objGameInfo.title);
     })();
