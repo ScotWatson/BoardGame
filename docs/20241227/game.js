@@ -67,7 +67,7 @@ function start( [ evtWindow, UI] ) {
     const urlServer = urlSelf.searchParams.get("url");
     const gameId = urlSelf.searchParams.get("gameId");
     const token = urlSelf.searchParams.get("token");
-    const urlEndpointGameInfo = new URL("./game/" + gameId + "/info", urlServer.href);
+    const urlEndpointGameInfo = new URL("./game/" + gameId + "/info", urlServer);
     const requestGameInfo = createRequestGET(urlEndpointGameInfo.href);
     // Create full window div for full control. Height must be resized by JS.
     document.body.backgroundColor = "black";
