@@ -70,10 +70,10 @@ function start( [ evtWindow, UI, Oauth] ) {
   try {
     // Get initialization info
     const urlSelf = new URL(self.location);
-    const urlServer = urlSelf.searchParams.get("url");
+    const urlBase = new URL(urlSelf.searchParams.get("url"));
     const gameId = urlSelf.searchParams.get("gameId");
     const token = urlSelf.searchParams.get("token");
-    const urlEndpointGameInfo = new URL("./game/" + gameId + "/info", urlServer);
+    const urlEndpointGameInfo = new URL("./game/" + gameId + "/info", urlBase.href);
     // Create full window div for full control. Height must be resized by JS.
     document.body.backgroundColor = "black";
     document.body.margin = "0px";
