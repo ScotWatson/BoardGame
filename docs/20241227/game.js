@@ -5,6 +5,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 const initPageTime = performance.now();
 
+const redirectUri = new URL("./", selfUrl);
+
 const asyncWindow = new Promise(function (resolve, reject) {
   window.addEventListener("load", function (evt) {
     resolve(evt);
