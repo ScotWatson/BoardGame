@@ -24,44 +24,42 @@ const asyncOauth = import("./oauth2.mjs");
   }
 })();
 
-// Creates a GET Request to the specified endpoint
-function createRequestGET(endpoint) {
-  return new self.Request(endpoint, {
-    method: "GET",
-    headers: [],
-    mode: "cors",
-    credentials: "same-origin",
-    cache: "default",
-    redirect: "follow",
-    referrer: "about:client",
-    referrerPolicy: "",
-    integrity: "",
-    keepalive: "",
-    signal: null,
-    priority: "auto",
-  });
-}
-
-// Creates a POST Request to the specified endpoint w/ the specified body
-function createRequestPOST(endpoint, body) {
-  return new self.Request(endpoint, {
-    method: "POST",
-    headers: [],
-    mode: "cors",
-    body: body,
-    credentials: "same-origin",
-    cache: "default",
-    redirect: "follow",
-    referrer: "about:client",
-    referrerPolicy: "",
-    integrity: "",
-    keepalive: "",
-    signal: null,
-    priority: "auto",
-  });
-}
-
 function start( [ evtWindow, UI, Oauth] ) {
+  // Creates a GET Request to the specified endpoint
+  function createRequestGET(endpoint) {
+    return new Oauth.fetchRequestWithToken(endpoint, {
+      method: "GET",
+      headers: [],
+      mode: "cors",
+      credentials: "same-origin",
+      cache: "default",
+      redirect: "follow",
+      referrer: "about:client",
+      referrerPolicy: "",
+      integrity: "",
+      keepalive: "",
+      signal: null,
+      priority: "auto",
+    });
+  }
+  // Creates a POST Request to the specified endpoint w/ the specified body
+  function createRequestPOST(endpoint, body) {
+    return new Oauth.fetchRequestWithToken(endpoint, {
+      method: "POST",
+      headers: [],
+      mode: "cors",
+      body: body,
+      credentials: "same-origin",
+      cache: "default",
+      redirect: "follow",
+      referrer: "about:client",
+      referrerPolicy: "",
+      integrity: "",
+      keepalive: "",
+      signal: null,
+      priority: "auto",
+    });
+  }
   try {
     // Get initialization info
     const urlSelf = new URL(self.location);
