@@ -170,7 +170,8 @@ function start( [ evtWindow, UI, Oauth] ) {
             if (response.status !== 200) {
               throw "Failed to obtain options.";
             }
-            currentOptions = response.json();
+            const optionId = await response.text();
+            currentOptions = await getOption(optionId);
             playerOptions = new UI.Options(getOption, currentOptions);
             divPlayerOptions.replaceWith(playerOptions.element);
             divPlayerOptions.style = "display:block;position:absolute;left:0%;top:0%;width:100%;height:70%;";
