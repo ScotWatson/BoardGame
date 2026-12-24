@@ -27,7 +27,7 @@ const asyncOauth = import("./oauth2.mjs");
 function start( [ evtWindow, UI, Oauth] ) {
   // Creates a GET Request to the specified endpoint
   function fetchRequestGET(endpoint) {
-    return new Oauth.fetchRequestWithToken(endpoint, {
+    return Oauth.fetchRequestWithToken(endpoint, {
       method: "GET",
       headers: [],
       mode: "cors",
@@ -44,7 +44,7 @@ function start( [ evtWindow, UI, Oauth] ) {
   }
   // Creates a POST Request to the specified endpoint w/ the specified body
   function fetchRequestPOST(endpoint, body) {
-    return new Oauth.fetchRequestWithToken(endpoint, {
+    return Oauth.fetchRequestWithToken(endpoint, {
       method: "POST",
       headers: [],
       mode: "cors",
