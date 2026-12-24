@@ -26,7 +26,7 @@ const asyncOauth = import("./oauth2.mjs");
 
 function start( [ evtWindow, UI, Oauth] ) {
   // Creates a GET Request to the specified endpoint
-  function createRequestGET(endpoint) {
+  function fetchRequestGET(endpoint) {
     return new Oauth.fetchRequestWithToken(endpoint, {
       method: "GET",
       headers: [],
@@ -43,7 +43,7 @@ function start( [ evtWindow, UI, Oauth] ) {
     });
   }
   // Creates a POST Request to the specified endpoint w/ the specified body
-  function createRequestPOST(endpoint, body) {
+  function fetchRequestPOST(endpoint, body) {
     return new Oauth.fetchRequestWithToken(endpoint, {
       method: "POST",
       headers: [],
@@ -67,7 +67,6 @@ function start( [ evtWindow, UI, Oauth] ) {
     const gameId = urlSelf.searchParams.get("gameId");
     const token = urlSelf.searchParams.get("token");
     const urlEndpointGameInfo = new URL("./game/" + gameId + "/info", urlServer);
-    const requestGameInfo = createRequestGET(urlEndpointGameInfo.href);
     // Create full window div for full control. Height must be resized by JS.
     document.body.backgroundColor = "black";
     document.body.margin = "0px";
@@ -92,7 +91,7 @@ function start( [ evtWindow, UI, Oauth] ) {
     myNav.element.style.width = "100%";
     myNav.element.style.height = "100%";
     (async function () {
-      const responseGameInfo = await fetch(requestGameInfo);
+      const responseGameInfo = fetchRequestGET(urlEndpointGameInfo.href);
       const objGameInfo = await responseGameInfo.json();
       createMenu(objGameInfo.title);
     })();
