@@ -18,6 +18,8 @@ const asyncOauth = import("./oauth2.mjs");
 (async function () {
   try {
     const modules = await Promise.all( [ asyncWindow, asyncUI, asyncOauth ] );
+    Oauth.setup(responseType, redirectUri, new URL(authorizationUri), new URL(tokenUri), clientId);
+    self.sessionStorage.setItem(redirectUri + "_baseUri", baseUri);
     await login(modules);
     start(modules);
   } catch (e) {
@@ -38,8 +40,6 @@ async function login( [ evtWindow, UI, Oauth ] ) {
     if ((authorizationUri === null) && (tokenUri === null) && (clientId === null) && (baseUri === null)) {
       throw new Error("Missing Required Information to begin login.");
     }
-    Oauth.setup(responseType, redirectUri, new URL(authorizationUri), new URL(tokenUri), clientId);
-    self.sessionStorage.setItem(redirectUri + "_baseUri", baseUri);
   }
   await Oauth.login(new URL(redirectUri));
   return;
