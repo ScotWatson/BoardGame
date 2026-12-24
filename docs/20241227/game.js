@@ -19,12 +19,17 @@ const asyncOauth = import("./oauth2.mjs");
 (async function () {
   try {
     const modules = await Promise.all( [ asyncWindow, asyncUI, asyncOauth ] );
+    await login(modules);
     start(modules);
   } catch (e) {
     console.error(e);
     throw e;
   }
 })();
+
+async function login( [ evtWindow, UI, Oauth] ) {
+  await Oauth.login(new URL(redirectUri));
+}
 
 function start( [ evtWindow, UI, Oauth] ) {
   // Creates a GET Request to the specified endpoint
@@ -63,7 +68,6 @@ function start( [ evtWindow, UI, Oauth] ) {
     });
   }
   try {
-    await Oauth.login(new URL(redirectUri));
     // Get initialization info
     const urlSelf = new URL(self.location);
     const urlServer = urlSelf.searchParams.get("url");
