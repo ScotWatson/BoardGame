@@ -138,8 +138,45 @@ function start( [ evtWindow, UI, Oauth] ) {
     function drawUnits() {
       
     }
+    let currentOptions;
     function drawOptions() {
-      
+      const divOptions = myNav.addLayout({
+        title: "Player Options",
+        shortTitle: "Player Options",
+      });
+      async function getOption(optionId) {
+        const urlEndpointGetOption = new URL("./option/" + optionId, urlBase.href);
+        const responseGetOption = await fetchRequestGET(urlEndpointGetOption);
+        return await responseGetOption.json();
+      }
+      const playerOptions = new UI.Options(getOption, currentOptions);
+      const divPlayerOptions = playerOptions.element;
+      divOptions.appendChild(divPlayerOptions);
+      divPlayerOptions.style = "display:block;position:absolute;left:0%;top:10%;width:100%;height:70%;";
+      const btnRefresh = document.createElement("button");
+      divOptions.appendChild(btnRefresh);
+      btnRefresh.style = "display:block;position:absolute;left:0%;top:80%;width:100%;height:20%;";
+      btnRefresh.appendChild(document.createTextNode("Start"));
+      if (token === "") {
+        btnRefresh.disabled = true;
+      }
+      btnRefresh.addEventListener("click", function (evt) {
+        const urlEndpointPlayerOptions = new URL("./game/" + gameId + "/options/", urlBase.href);
+        (async function () {
+          try {
+            const response = await fetchRequestGET(urlEndpointPlayerOptions.href);
+            if (response.status !== 200) {
+              throw "Failed to obtain options.";
+            }
+            currentOptions = response.json();
+            const playerOptions = new UI.Options(getOption, currentOptions);
+            divPlayerOptions.replaceWith(playerOptions.element);
+            alert("Options Refreshed!");
+          } catch (e) {
+            console.error(e);
+          }
+        })();
+      });
     }
   } catch (e) {
     console.error(e);
