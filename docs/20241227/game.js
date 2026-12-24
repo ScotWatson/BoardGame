@@ -64,9 +64,9 @@ function start( [ evtWindow, UI] ) {
   try {
     // Get initialization info
     const urlSelf = new URL(self.location);
-    const urlServer = urlSelf.searchParams("url");
-    const gameId = urlSelf.searchParams("gameId");
-    const token = urlSelf.searchParams("token");
+    const urlServer = urlSelf.searchParams.get("url");
+    const gameId = urlSelf.searchParams.get("gameId");
+    const token = urlSelf.searchParams.get("token");
     const urlEndpointGameInfo = new URL("./game/" + gameId + "/info", urlServer.href);
     const requestGameInfo = createRequestGET(urlEndpointGameInfo.href);
     // Create full window div for full control. Height must be resized by JS.
