@@ -17,6 +17,7 @@ const asyncOauth = import("./oauth2.mjs");
 (async function () {
   try {
     const modules = await Promise.all( [ asyncWindow, asyncUI, asyncOauth ] );
+    await Oauth.login(new URL(redirectUri));
     start(modules);
   } catch (e) {
     console.error(e);
