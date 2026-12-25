@@ -522,7 +522,7 @@ function start( [ evtWindow, UI, Oauth ] ) {
         };
         const jsonNewGame = JSON.stringify(objNewGame);
         const blobNewGame = new Blob( [ jsonNewGame ], { type: "application/json" });
-        const urlEndpointNewGame = new URL("./game/new/" + token, urlBase.href);
+        const urlEndpointNewGame = new URL("./game/new/", urlBase.href);
         (async function () {
           try {
             const response = await fetchRequestPOST(urlEndpointNewGame.href, blobNewGame);
