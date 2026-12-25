@@ -170,7 +170,11 @@ function start( [ evtWindow, UI, Oauth] ) {
             if (response.status !== 200) {
               throw "Failed to obtain options.";
             }
-            const optionId = await response.text();
+            let optionId = await response.text();
+            if (optionId.length >= 2 && optionId.startsWith("\"") && optionId.endsWith("\"")) {
+              optionId = optionId.slice(1, -1);
+              console.log("Please remove the quotes from the response body.");
+            }
             currentOptions = await getOption(optionId);
             playerOptions = new UI.Options(getOption, currentOptions);
             divPlayerOptions.replaceWith(playerOptions.element);
