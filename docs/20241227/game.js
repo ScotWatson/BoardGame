@@ -153,10 +153,34 @@ function start( [ evtWindow, UI, Oauth] ) {
       let divPlayerOptions = document.createElement("div");
       divOptions.appendChild(divPlayerOptions);
       divPlayerOptions.style = "display:block;position:absolute;left:0%;top:0%;width:100%;height:70%;";
+      const btnSubmit = document.createElement("button");
+      divOptions.appendChild(btnSubmit);
+      btnSubmit.style = "display:block;position:absolute;left:0%;top:80%;width:50%;height:20%;";
+      btnSubmit.append("Submit");
+      if (token === "") {
+        btnSubmit.disabled = true;
+      }
+      btnSubmit.addEventListener("click", function (evt) {
+        let objAction = newGameOptions.createAction();
+        const jsonAction = JSON.stringify(objAction);
+        const blobAction = new Blob( [ jsonAction ], { type: "application/json" });
+        const urlEndpointAction = new URL("./game/" + gameId + "/action/", urlBase.href);
+        (async function () {
+          try {
+            const response = await fetchRequestPOST(urlEndpointAction.href, blobAction);
+            if (response.status !== 200) {
+              throw "Failed to create new game";
+            }
+            alert("New Game Created!");
+          } catch (e) {
+            console.error(e);
+          }
+        })();
+      });
       const btnRefresh = document.createElement("button");
       divOptions.appendChild(btnRefresh);
-      btnRefresh.style = "display:block;position:absolute;left:0%;top:80%;width:100%;height:20%;";
-      btnRefresh.appendChild(document.createTextNode("Refresh"));
+      btnRefresh.style = "display:block;position:absolute;left:50%;top:80%;width:50%;height:20%;";
+      btnRefresh.append("Refresh");
       if (token === "") {
         btnRefresh.disabled = true;
       }
